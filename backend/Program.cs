@@ -1,11 +1,11 @@
+using System.Net;
 using System.Threading.RateLimiting;
 using Backend;
 using Backend.Services;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
@@ -27,43 +27,53 @@ builder.Logging.AddJsonConsole(options =>
     options.UseUtcTimestamp = true;
 });
 
-int permitLimit = Math.Max(
-    1,
-    builder.Configuration.GetValue("RateLimit:PermitLimit", 600)
-);
-int windowSeconds = Math.Max(
-    1,
-    builder.Configuration.GetValue("RateLimit:WindowSeconds", 60)
-);
+IPAddress? trustedProxyAddress = null;
+if (builder.Configuration.GetValue("ForwardedHeaders:Enabled", false)
+    && IPAddress.TryParse(
+        builder.Configuration["ForwardedHeaders:KnownProxy"],
+        out IPAddress? configuredProxyAddress
+    ))
+{
+    trustedProxyAddress = configuredProxyAddress;
+    builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    {
+        options.ForwardedHeaders =
+            ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+        options.ForwardLimit = 1;
+        options.KnownIPNetworks.Clear();
+#pragma warning disable ASPDEPR005
+        options.KnownNetworks.Clear();
+#pragma warning restore ASPDEPR005
+        options.KnownProxies.Clear();
+        options.KnownProxies.Add(configuredProxyAddress);
+    });
+}
+
+int permitLimit = Math.Max(1, builder.Configuration.GetValue("RateLimit:PermitLimit", 600));
+int windowSeconds = Math.Max(1, builder.Configuration.GetValue("RateLimit:WindowSeconds", 60));
 
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-    options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(
-        httpContext =>
+    options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(httpContext =>
+    {
+        if (httpContext.Request.Path.StartsWithSegments("/api/health"))
         {
-            if (httpContext.Request.Path.StartsWithSegments("/api/health"))
-            {
-                return RateLimitPartition.GetNoLimiter("health");
-            }
-
-            // Only the immediate connection address is trusted here. A client can
-            // supply X-Forwarded-For through the public web rewrite.
-            string key = httpContext.Connection.RemoteIpAddress?.ToString()
-                ?? "unknown";
-
-            return RateLimitPartition.GetFixedWindowLimiter(
-                key,
-                _ => new FixedWindowRateLimiterOptions
-                {
-                    PermitLimit = permitLimit,
-                    Window = TimeSpan.FromSeconds(windowSeconds),
-                    QueueLimit = 0,
-                    AutoReplenishment = true,
-                }
-            );
+            return RateLimitPartition.GetNoLimiter("health");
         }
-    );
+
+        string key = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        return RateLimitPartition.GetFixedWindowLimiter(
+            key,
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = permitLimit,
+                Window = TimeSpan.FromSeconds(windowSeconds),
+                QueueLimit = 0,
+                AutoReplenishment = true,
+            }
+        );
+    });
     options.OnRejected = async (context, cancellationToken) =>
     {
         context.HttpContext.Response.ContentType = "application/json";
@@ -79,8 +89,11 @@ builder.Services.AddRateLimiter(options =>
 });
 
 var app = builder.Build();
+if (trustedProxyAddress is not null)
+{
+    app.UseForwardedHeaders();
+}
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -99,14 +112,11 @@ if (!app.Environment.IsDevelopment())
         {
             context.Response.StatusCode = StatusCodes.Status500InternalServerError;
             context.Response.ContentType = "application/problem+json";
-
-            await context.Response.WriteAsJsonAsync(
-                new
-                {
-                    error = "The mydevtools.online API encountered an unexpected error.",
-                    traceId = context.TraceIdentifier,
-                }
-            );
+            await context.Response.WriteAsJsonAsync(new
+            {
+                error = "The mydevtools.online API encountered an unexpected error.",
+                traceId = context.TraceIdentifier,
+            });
         });
     });
 }
@@ -116,7 +126,6 @@ app.Use(async (context, next) =>
     string requestId = Guid.NewGuid().ToString("N");
     context.TraceIdentifier = requestId;
     context.Response.Headers["X-Request-ID"] = requestId;
-
     await next();
 });
 
@@ -137,11 +146,8 @@ app.Use(async (context, next) =>
 });
 
 app.UseRateLimiter();
-
 app.UseAuthorization();
-
 app.MapControllers();
-
 app.Run();
 
 public partial class Program

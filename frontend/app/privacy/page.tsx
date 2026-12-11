@@ -3,7 +3,11 @@ import { PrivacyBackLink } from "@/components/privacy-back-link";
 import { ToolLayout } from "@/components/tool-layout";
 import { siteName } from "@/lib/seo";
 
-const description = "Learn how mydevtools.online handles tool input, privacy, and operational metadata when you use the developer tools.";
+const description =
+  "Learn how mydevtools.online handles tool input, privacy, analytics, and operational metadata.";
+const analyticsConfigured = /^G-[A-Z0-9]+$/.test(
+  process.env.NEXT_PUBLIC_GA_ID ?? "",
+);
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -31,9 +35,7 @@ export default function PrivacyPage() {
           </p>
 
           <section>
-            <h2 className="mb-2 text-base font-medium text-foreground">
-              What we collect
-            </h2>
+            <h2 className="mb-2 text-base font-medium text-foreground">What we collect</h2>
             <p>
               mydevtools.online does not require an account for normal use and does not
               intentionally collect personal information for normal tool usage.
@@ -41,65 +43,55 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-base font-medium text-foreground">
-              Tool input
-            </h2>
+            <h2 className="mb-2 text-base font-medium text-foreground">Tool input</h2>
             <p>
               When a tool uses the mydevtools.online API, the input is transmitted to
-              the API to perform the requested operation.
-            </p>
-            <p className="mt-2">
-              mydevtools.online does not intentionally persist submitted tool input.
+              perform the requested operation. Submitted tool input is not intentionally
+              persisted.
             </p>
           </section>
 
           <section>
-            <h2 className="mb-2 text-base font-medium text-foreground">
-              Operational data
-            </h2>
+            <h2 className="mb-2 text-base font-medium text-foreground">Optional analytics</h2>
+            {analyticsConfigured ? (
+              <>
+                <p>
+                  If you accept analytics, Google Analytics may receive page views,
+                  page paths, referrers, and basic browser and device information.
+                  Google may use cookies or similar technologies. Analytics is not
+                  loaded before you accept. Tool inputs, tokens, API request bodies,
+                  and generated results are not sent to analytics.
+                </p>
+                <p className="mt-2">
+                  Change your choice at any time using the Privacy settings button.
+                </p>
+              </>
+            ) : (
+              <p>Google Analytics is not currently configured.</p>
+            )}
+          </section>
+
+          <section>
+            <h2 className="mb-2 text-base font-medium text-foreground">Operational data</h2>
             <p>
-              The hosting platform may process basic operational metadata such
-              as request time, status, latency, service health, and network
-              information needed to operate and protect the service.
-            </p>
-            <p className="mt-2">
-              Application logs are configured not to include request bodies,
-              JWTs, secrets, or generated tool output. Log retention depends on
-              the production hosting configuration.
+              The hosting platform may process request time, status, latency, service
+              health, and network information needed to operate and protect the service.
+              Application logs are configured not to include request bodies, JWTs,
+              secrets, or generated tool output.
             </p>
           </section>
 
           <section>
-            <h2 className="mb-2 text-base font-medium text-foreground">
-              What we do not do
-            </h2>
-            <ul className="list-disc space-y-1 pl-5">
-              <li>We do not sell submitted content.</li>
-              <li>We do not require registration.</li>
-              <li>
-                We do not create user profiles from normal tool usage.
-              </li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="mb-2 text-base font-medium text-foreground">
-              Local processing
-            </h2>
+            <h2 className="mb-2 text-base font-medium text-foreground">Local processing</h2>
             <p>
-              Some tools run entirely in the browser. Their input does not need
-              to be sent to the API.
+              Some tools run entirely in the browser. Their input does not need to be
+              sent to the API.
             </p>
           </section>
 
           <section>
-            <h2 className="mb-2 text-base font-medium text-foreground">
-              Questions
-            </h2>
-            <p>
-              For privacy questions, use the contact method provided by
-              Achango at achango.online.
-            </p>
+            <h2 className="mb-2 text-base font-medium text-foreground">Questions</h2>
+            <p>For privacy questions, use the contact method provided by Achango at achango.online.</p>
           </section>
         </div>
       </div>

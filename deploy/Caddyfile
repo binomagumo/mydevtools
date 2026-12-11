@@ -1,0 +1,15 @@
+www.mydevtools.online {
+  redir https://mydevtools.online{uri} permanent
+}
+
+mydevtools.online {
+  encode zstd gzip
+
+  handle_path /api-proxy/* {
+    reverse_proxy api:8080
+  }
+
+  handle {
+    reverse_proxy web:3000
+  }
+}
