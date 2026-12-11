@@ -1,0 +1,27 @@
+@Backend_HostAddress = http://localhost:5183
+
+GET {{Backend_HostAddress}}/api/health
+Accept: application/json
+
+###
+
+POST {{Backend_HostAddress}}/api/json/format
+Content-Type: application/json
+
+{
+  "json": "{\"name\":\"mydevtools.online\",\"enabled\":true}"
+}
+
+###
+
+POST {{Backend_HostAddress}}/api/encoding/base64/encode
+Content-Type: application/json
+
+{
+  "value": "mydevtools.online"
+}
+
+###
+
+POST {{Backend_HostAddress}}/api/generator/uuid
+Accept: application/json
