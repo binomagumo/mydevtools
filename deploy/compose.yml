@@ -8,10 +8,13 @@ services:
       ForwardedHeaders__Enabled: "true"
       ForwardedHeaders__KnownProxy: 172.31.254.2
     expose: ["8080"]
-    networks: [app]
+    networks:
+      app:
+        ipv4_address: 172.31.254.4
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "curl --fail --silent http://127.0.0.1:8080/api/health"]
+      test:
+        ["CMD-SHELL", "curl --fail --silent http://127.0.0.1:8080/api/health"]
       interval: 30s
       timeout: 5s
       start_period: 10s
@@ -36,7 +39,13 @@ services:
         ipv4_address: 172.31.254.3
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/healthz').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
       interval: 30s
       timeout: 5s
       start_period: 15s
@@ -61,7 +70,16 @@ services:
         ipv4_address: 172.31.254.2
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "caddy", "validate", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+      test:
+        [
+          "CMD",
+          "caddy",
+          "validate",
+          "--config",
+          "/etc/caddy/Caddyfile",
+          "--adapter",
+          "caddyfile",
+        ]
       interval: 30s
       timeout: 5s
       retries: 3
