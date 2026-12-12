@@ -1,6 +1,6 @@
-# mydevtools.online
+# devstoolbox.online
 
-mydevtools.online is a privacy-conscious collection of developer utilities with a Next.js frontend and an ASP.NET Core Web API backend.
+devstoolbox.online is a privacy-conscious collection of developer utilities with a Next.js frontend and an ASP.NET Core Web API backend.
 
 ## Projects
 

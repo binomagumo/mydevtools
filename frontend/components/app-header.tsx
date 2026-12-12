@@ -18,7 +18,7 @@ function AppLogo() {
         <span className="h-2.5 w-2.5 rotate-45 border border-accent bg-accent/20" />
       </span>
       <span className="truncate text-sm font-semibold tracking-wide text-foreground">
-        mydevtools.online
+        devstoolbox.online
       </span>
     </Link>
   );

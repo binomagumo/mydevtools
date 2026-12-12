@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="border-t border-border bg-background">
       <div className="mx-auto flex w-full max-w-[1400px] min-w-0 flex-col gap-3 px-6 py-4 sm:flex-row sm:items-center sm:justify-between lg:px-10">
         <p className="min-w-0 text-sm text-muted">
-          © 2026 mydevtools.online
+          © 2026 devstoolbox.online
         </p>
         <div className="flex min-w-0 flex-wrap items-center gap-4">
           <Link

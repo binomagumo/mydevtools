@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ToolLayout } from "@/components/tool-layout";
 
 export const metadata = {
-  title: "Page not found — mydevtools.online",
+  title: "Page not found — devstoolbox.online",
 };
 
 export default function NotFound() {

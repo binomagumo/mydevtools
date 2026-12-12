@@ -22,7 +22,7 @@ export function MobileToolMenu({ open, onOpenChange }: MobileToolMenuProps) {
     >
       <SheetContent>
         <div className="border-b border-border px-4 py-4">
-          <p className="text-sm font-semibold text-foreground">mydevtools.online</p>
+          <p className="text-sm font-semibold text-foreground">devstoolbox.online</p>
           <p className="text-xs text-muted">Browse tools</p>
         </div>
         <nav className="min-h-0 flex-1 overflow-y-auto px-3 py-4">

@@ -6,8 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const measurementId = process.env.NEXT_PUBLIC_GA_ID ?? "";
 const analyticsEnabled = /^G-[A-Z0-9]+$/.test(measurementId);
-const consentStorageKey = "mydevtools-analytics-consent";
-const openPreferencesEvent = "mydevtools:open-analytics-preferences";
+const consentStorageKey = "devstoolbox-analytics-consent";
+const openPreferencesEvent = "devstoolbox:open-analytics-preferences";
 
 type ConsentChoice = "unknown" | "accepted" | "declined";
 

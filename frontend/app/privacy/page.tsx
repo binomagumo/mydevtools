@@ -4,7 +4,7 @@ import { ToolLayout } from "@/components/tool-layout";
 import { siteName } from "@/lib/seo";
 
 const description =
-  "Learn how mydevtools.online handles tool input, privacy, analytics, and operational metadata.";
+  "Learn how devstoolbox.online handles tool input, privacy, analytics, and operational metadata.";
 const analyticsConfigured = /^G-[A-Z0-9]+$/.test(
   process.env.NEXT_PUBLIC_GA_ID ?? "",
 );
@@ -30,14 +30,14 @@ export default function PrivacyPage() {
         <h1 className="text-2xl font-semibold text-foreground">Privacy</h1>
         <div className="mt-6 space-y-6 text-sm leading-relaxed text-secondary">
           <p>
-            mydevtools.online is a developer utility application designed with a
+            devstoolbox.online is a developer utility application designed with a
             privacy-conscious approach.
           </p>
 
           <section>
             <h2 className="mb-2 text-base font-medium text-foreground">What we collect</h2>
             <p>
-              mydevtools.online does not require an account for normal use and does not
+              devstoolbox.online does not require an account for normal use and does not
               intentionally collect personal information for normal tool usage.
             </p>
           </section>
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="mb-2 text-base font-medium text-foreground">Tool input</h2>
             <p>
-              When a tool uses the mydevtools.online API, the input is transmitted to
+              When a tool uses the devstoolbox.online API, the input is transmitted to
               perform the requested operation. Submitted tool input is not intentionally
               persisted.
             </p>

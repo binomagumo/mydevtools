@@ -58,7 +58,7 @@ async function parseErrorResponse(response: Response): Promise<string> {
   }
 
   if (response.status >= 500) {
-    return "The mydevtools.online API encountered an error. Try again shortly.";
+    return "The devstoolbox.online API encountered an error. Try again shortly.";
   }
 
   if (response.status === 413) {
@@ -103,7 +103,7 @@ async function request<T>(
     }
 
     throw new ApiError(
-      "The mydevtools.online API is unavailable. Check that the backend is running.",
+      "The devstoolbox.online API is unavailable. Check that the backend is running.",
       0,
     );
   }

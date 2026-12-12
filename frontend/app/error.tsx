@@ -11,7 +11,7 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
-    document.title = "Something went wrong — mydevtools.online";
+    document.title = "Something went wrong — devstoolbox.online";
   }, []);
 
   return (

@@ -8,7 +8,7 @@ export function PrivacyBackLink() {
       className="inline-flex items-center gap-2 text-sm text-secondary transition-colors hover:text-foreground"
     >
       <ArrowLeft className="h-4 w-4" />
-      Back to mydevtools.online
+      Back to devstoolbox.online
     </Link>
   );
 }

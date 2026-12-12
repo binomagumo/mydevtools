@@ -9,7 +9,7 @@ POST {{Backend_HostAddress}}/api/json/format
 Content-Type: application/json
 
 {
-  "json": "{\"name\":\"mydevtools.online\",\"enabled\":true}"
+  "json": "{\"name\":\"devstoolbox.online\",\"enabled\":true}"
 }
 
 ###
@@ -18,7 +18,7 @@ POST {{Backend_HostAddress}}/api/encoding/base64/encode
 Content-Type: application/json
 
 {
-  "value": "mydevtools.online"
+  "value": "devstoolbox.online"
 }
 
 ###

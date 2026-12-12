@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { tools } from "@/lib/tools";
 
-export const siteUrl = "https://mydevtools.online";
-export const siteName = "mydevtools.online";
+export const siteUrl = "https://devstoolbox.online";
+export const siteName = "devstoolbox.online";
 export const homeTitle = `Free Developer Tools Online | ${siteName}`;
 export const homeDescription =
   "Free online developer tools for formatting JSON, comparing code, converting data, decoding JWTs, generating UUIDs, and more. Explore the tools.";

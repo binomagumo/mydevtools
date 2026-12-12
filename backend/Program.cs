@@ -114,7 +114,7 @@ if (!app.Environment.IsDevelopment())
             context.Response.ContentType = "application/problem+json";
             await context.Response.WriteAsJsonAsync(new
             {
-                error = "The mydevtools.online API encountered an unexpected error.",
+                error = "The devstoolbox.online API encountered an unexpected error.",
                 traceId = context.TraceIdentifier,
             });
         });

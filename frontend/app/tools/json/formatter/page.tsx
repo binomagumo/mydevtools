@@ -96,7 +96,7 @@ export default function JsonFormatterPage() {
                 value={input}
                 onChange={setInput}
                 aria-label="JSON input"
-                placeholder='{"name":"mydevtools.online"}'
+                placeholder='{"name":"devstoolbox.online"}'
                 className="lg:min-h-0"
               />
             </ToolPanel>

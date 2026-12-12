@@ -1,8 +1,8 @@
-www.mydevtools.online {
-  redir https://mydevtools.online{uri} permanent
+www.devstoolbox.online {
+  redir https://devstoolbox.online{uri} permanent
 }
 
-mydevtools.online {
+devstoolbox.online {
   encode zstd gzip
 
   handle_path /api-proxy/* {
